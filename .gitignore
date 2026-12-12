@@ -1,0 +1,14 @@
+# Compiled Object Files
+*.o
+*.obj
+
+# Executables
+*.exe
+*.out
+*.app
+equationsolver
+
+# IDE / Editor Folders
+.vscode/
+.idea/
+*.swp
