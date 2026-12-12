@@ -1,197 +1,174 @@
+# 🧮 Universal Equation Solver
 
-
-# Universal Equation Solver
-
-
-
-A command-line mathematical solver written in C capable of solving linear systems, quadratic and cubic equations, and higher-degree polynomials (up to degree 10), with support for both interactive input and batch file processing.
-
-
+A command-line mathematical equation solver built in **C** that solves linear systems, quadratic equations, cubic equations, and higher-degree polynomials (up to degree 10). It supports both interactive menu-driven execution and automated batch processing through text files.
 
 ---
 
+## ✨ Features
 
-
-## Features
-
-
-
-- **Linear Equations (1 Variable):** Solves equations of the form $ax + b = 0$.
-
-- **Linear Systems (2 Variables):** Solves $2 \times 2$ systems ($a_1x + b_1y = c_1$, $a_2x + b_2y = c_2$) and detects cases with no unique solution.
-
-- **Linear Systems (3 Variables):** Solves $3 \times 3$ systems ($ax + by + cz = d$) using determinants (Cramer's Rule).
-
-- **Quadratic Equations:** Solves $ax^2 + bx + c = 0$, returning both real roots and complex conjugate roots ($a \pm bi$).
-
-- **Cubic Equations:** Solves $ax^3 + bx^2 + cx + d = 0$ analytically for all real and complex roots.
-
-- **Higher-Degree Polynomials (Degree 4–10):** Numerically approximates all real and complex roots using complex arithmetic routines.
-
-- **Batch File Mode:** Reads and solves multiple equations automatically from an `input.txt` file.
-
-
+- **Linear Equations (1 Variable):** Solves equations of the form `ax + b = 0`.
+- **Linear Systems (2 Variables):** Solves `2 × 2` systems and detects cases with no unique solution.
+- **Linear Systems (3 Variables):** Solves `3 × 3` systems using determinants (Cramer's Rule).
+- **Quadratic Equations:** Solves `ax² + bx + c = 0`, including real and complex roots.
+- **Cubic Equations:** Analytically solves cubic equations for real and complex roots.
+- **Higher-Degree Polynomials (Degree 4–10):** Numerically approximates real and complex roots using complex arithmetic.
+- **Batch File Processing:** Reads and solves multiple equations automatically from an `input.txt` file.
+- **Interactive Interface:** Provides a menu-driven command-line interface for easy operation.
 
 ---
 
-
-
-## Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
 universal-equation-solver/
-
+│
 ├── src/
-
-│   └── equationsolver.c    # Core C source code
-
+│   └── equationsolver.c       # Core C source code
+│
 ├── examples/
-
-│   └── input.txt           # Sample batch input file
-
-├── .gitignore              # Ignored build artifacts and executables
-
-├── LICENSE                 # MIT License
-
-├── Makefile                # Build automation script
-
-└── README.md               # Project documentation
-
+│   └── input.txt              # Sample batch input file
+│
+├── .gitignore                 # Ignored files and build artifacts
+├── LICENSE                    # MIT License
+├── Makefile                   # Build automation
+└── README.md                  # Project documentation
 ```
-
-
 
 ---
 
-
-
-## Getting Started
-
-
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- A C compiler supporting C11 or C17 (e.g., `gcc`, `clang`, or MinGW-w64 on Windows)
+Before running the project, ensure you have:
 
-- Standard C Math library (`-lm` on Linux/macOS)
-
-
+- A C compiler supporting **C11 or C17** (GCC, Clang, or MinGW-w64).
+- Standard C Math Library (`-lm` on Linux/macOS).
 
 ### Compilation
 
-
-
-**Using GCC (Linux / macOS):**
+**Linux / macOS (GCC)**
 
 ```bash
-
 gcc -O2 -Wall src/equationsolver.c -o equationsolver -lm
-
 ```
 
-
-
-**Using GCC / MinGW (Windows):**
+**Windows (GCC / MinGW)**
 
 ```bash
-
 gcc -O2 -Wall src/equationsolver.c -o equationsolver.exe
-
 ```
 
-
-
-**Using Make:**
+**Using Make**
 
 ```bash
-
 make
-
 ```
-
-
 
 ### Running the Program
 
+**Linux / macOS**
+
 ```bash
-
 ./equationsolver
-
 ```
 
+**Windows**
 
+```bash
+equationsolver.exe
+```
 
 ---
 
-
-
-## Usage Guide
-
-
+## 💻 Usage
 
 ### Interactive Menu
 
-When launched, the program displays the following menu:
-
-
+Upon launching the program, the following menu is displayed:
 
 ```text
-
 ===== UNIVERSAL EQUATION SOLVER =====
 
-1. Linear (1 variable)
-
-2. Linear (2 variable)
-
-3. Linear (3 variable)
-
+1. Linear (1 Variable)
+2. Linear (2 Variables)
+3. Linear (3 Variables)
 4. Quadratic
-
 5. Cubic
-
-6. Polynomial (degree 4-10)
-
-7. Read from file
-
+6. Polynomial (Degree 4-10)
+7. Read from File
 8. Exit
 
 Enter choice:
-
 ```
 
-
-
-### Batch Input Format (`input.txt`)
-
-To use **Option 7 (Read from file)**, place an `input.txt` file in the working directory using the following command prefixes:
-
-
-
-| Prefix | Equation Type | Input Format | Example |
-
-| :--- | :--- | :--- | :--- |
-
-| `L1` | Linear (1 var) | `L1 a b` | `L1 2 -6` ($2x - 6 = 0$) |
-
-| `L2` | Linear (2 vars) | `L2 a1 b1 c1 a2 b2 c2` | `L2 1 1 5 2 -1 1` |
-
-| `L3` | Linear (3 vars) | `L3 a1 b1 c1 d1 ... d3` | `L3 1 1 1 6 0 2 5 -4 2 5 -1 27` |
-
-| `QD` | Quadratic | `QD a b c` | `QD 1 -3 2` ($x^2 - 3x + 2 = 0$) |
-
-| `CU` | Cubic | `CU a b c d` | `CU 1 -6 11 -6` ($x^3 - 6x^2 + 11x - 6 = 0$) |
-
-
+Select the desired operation and enter the required coefficients when prompted.
 
 ---
 
+## 📄 Batch File Processing
 
+The solver supports batch processing, allowing multiple equations to be solved automatically from a single `input.txt` file.
 
-## License
+### Input Format
 
+Each line must begin with an equation type prefix, followed by the corresponding coefficients.
 
+| Prefix | Equation Type | Input Format |
+|:---:|---|---|
+| `L1` | Linear (1 Variable) | `L1 a b` |
+| `L2` | Linear (2 Variables) | `L2 a1 b1 c1 a2 b2 c2` |
+| `L3` | Linear (3 Variables) | `L3 a1 b1 c1 d1 a2 b2 c2 d2 a3 b3 c3 d3` |
+| `QD` | Quadratic | `QD a b c` |
+| `CU` | Cubic | `CU a b c d` |
 
-Distributed under the MIT License. See `LICENSE` for more information.
+### Sample Input (`input.txt`)
+
+```text
+L1 2 -6
+L2 1 1 5 2 -1 1
+L3 1 1 1 6 0 2 5 -4 2 5 -1 27
+QD 1 -3 2
+CU 1 -6 11 -6
+```
+
+### Example Equations
+
+| Prefix | Example | Equation |
+|:---:|---|---|
+| `L1` | `L1 2 -6` | 2x - 6 = 0 |
+| `QD` | `QD 1 -3 2` | x² - 3x + 2 = 0 |
+| `CU` | `CU 1 -6 11 -6` | x³ - 6x² + 11x - 6 = 0 |
+
+**How to Run Batch Processing:**
+
+1. Create an `input.txt` file containing the equations.
+2. Place it in the program's working directory.
+3. Compile and execute the program.
+4. Select **Option 7 – Read from File**.
+5. The program processes the equations automatically.
+
+---
+
+## 🛠️ Technologies Used
+
+- **Programming Language:** C
+- **Standard:** C11 / C17
+- **Libraries:** Standard C Library, Math Library
+- **Compiler:** GCC / Clang / MinGW-w64
+- **Build Tool:** Make
+
+---
+
+## 📜 License
+
+This project is distributed under the **MIT License**.
+
+See the [LICENSE](LICENSE) file for more information.
+
+---
+
+<p align="center">
+  <b>Universal Equation Solver</b><br>
+  Built with C ❤️
+</p>
