@@ -21,13 +21,10 @@ A command-line mathematical equation solver built in **C** that solves linear sy
 
 ```text
 universal-equation-solver/
-│
 ├── src/
 │   └── equationsolver.c       # Core C source code
-│
 ├── examples/
 │   └── input.txt              # Sample batch input file
-│
 ├── .gitignore                 # Ignored files and build artifacts
 ├── LICENSE                    # MIT License
 ├── Makefile                   # Build automation
